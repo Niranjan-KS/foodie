@@ -28,7 +28,7 @@ Explore the Foodie application through its interface and key workflows.
 
 ### 04. Login Page
 
-![Admin Dashboard](screenshots/loginpage.png)
+![Login Page](screenshots/loginpage.png)
 
 ---
 
