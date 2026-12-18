@@ -1,48 +1,261 @@
-# Foodie — Full-Stack Food Delivery Application
+# 🍔 Foodie — Full-Stack Food Delivery Platform
 
-Foodie is a complete academic/demo food-delivery application with a React + TypeScript frontend, an Express + TypeScript REST API, and MongoDB persistence. Customers can register, browse restaurants and menus, maintain a server-backed cart, apply vouchers, complete a safe simulated payment, track orders, and edit food quantities during a server-enforced two-minute window. Administrators can demonstrate restaurant, menu, voucher, and order CRUD.
+### Discover. Order. Track. Enjoy.
 
-## Technology stack
+**Foodie** is a full-stack food delivery web application built with React, TypeScript, Node.js, Express, and MongoDB. It provides an end-to-end food ordering experience, from browsing restaurants and managing a shopping cart to voucher application, checkout, simulated payments, and order tracking.
 
-- Frontend: React 18, Vite, TypeScript, React Router, Axios, Context API, Lucide icons, Sonner toasts, responsive CSS
-- Backend: Node.js, Express, TypeScript, Mongoose, bcryptjs, JWT, express-validator, Helmet, CORS, Morgan
-- Database: MongoDB
+The platform also includes an administrative interface for managing restaurants, food items, vouchers, and customer orders.
 
-## Architecture
+> Built to demonstrate full-stack development, REST API design, authentication, database management, and real-world business logic.
+
+---
+
+## 📸 Application Screenshots
+
+Explore the Foodie application through its interface and key workflows.
+
+### 01. Customer Homepage
+
+![Foodie Homepage](screenshots/homepage.png)
+
+### 02. Restaurant Listing & Food Discovery
+
+![Restaurant Listing](screenshots/restaurant-listing.png)
+
+### 03. Shopping Cart & Checkout
+
+![Shopping Cart](screenshots/cart-checkout.png)
+
+### 04. Login Page
+
+![Login Page](screenshots/loginpage.png)
+
+---
+
+## ✨ Key Features
+
+### 🛒 Customer Experience
+
+- **User Authentication:** Customer registration, login, and JWT-based authentication.
+- **Restaurant Discovery:** Browse restaurants and explore available food items.
+- **Food Catalogue:** View food details, categories, availability, and pricing.
+- **Shopping Cart:** Server-backed cart with quantity management.
+- **Voucher System:** Apply discount vouchers with eligibility and minimum-order validation.
+- **Checkout:** Automated calculation of subtotal, discounts, taxes, and delivery charges.
+- **Payment Simulation:** Demonstration payment flow supporting card test mode and Cash on Delivery.
+- **Order Management:** View order history and individual order details.
+- **Order Tracking:** Follow order status through different fulfilment stages.
+- **Order Modification:** Modify order items within a server-enforced two-minute window.
+- **Profile Management:** Protected customer account functionality.
+
+### ⚙️ Administrative Features
+
+- Restaurant creation, updating, and deletion.
+- Food item and menu management.
+- Voucher creation and management.
+- Order status management.
+- Administrative access through role-based authorization.
+
+---
+
+## 🚀 Technical Highlights
+
+### 1. Server-Side Business Logic
+
+Important business calculations are performed on the backend rather than trusting values sent by the frontend.
+
+The backend independently validates:
+
+- Food availability and unit prices.
+- Restaurant consistency within an order.
+- Voucher eligibility.
+- Discounts and delivery charges.
+- Tax calculations and final order totals.
+
+This helps prevent clients from manipulating checkout calculations.
+
+### 2. Two-Minute Order Modification Window
+
+One of the key business rules implemented in Foodie is the ability to modify an order within two minutes of placing it.
+
+**How it works:**
+
+1. When an order is created, the backend records its placement timestamp.
+2. An editable deadline is calculated using the server clock.
+3. Customers can add, remove, or update item quantities before the deadline.
+4. The backend checks the deadline before accepting modifications.
+5. Once the time expires, further modifications are rejected.
+
+The countdown displayed in the frontend is only a user-interface indicator; the backend remains authoritative.
+
+### 3. Secure Authentication & Authorization
+
+- Password hashing using bcryptjs.
+- JWT-based authentication.
+- Protected API routes.
+- Role-based access control.
+- Input validation and centralized error handling.
+
+### 4. Reliable Order & Payment Handling
+
+- Order items retain snapshots of their names and prices.
+- Server-side checkout calculations.
+- Simulated card payment flow.
+- Payment details are not stored in MongoDB.
+- Cash on Delivery support.
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React 18, TypeScript, Vite |
+| Routing | React Router |
+| API Communication | Axios |
+| State Management | Context API |
+| UI Notifications | Sonner |
+| Icons | Lucide React |
+| Backend | Node.js, Express.js, TypeScript |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcryptjs |
+| Validation | express-validator |
+| Security | Helmet, CORS |
+| Logging | Morgan |
+| Development Tools | npm, Prettier, Concurrently |
+
+---
+
+## 🏗️ Application Architecture
+
+Foodie follows a modular client-server architecture.
+
+### High-Level Architecture
 
 ```text
-React UI → Axios services → REST route → validator/auth middleware
-                                    → controller → service → Mongoose → MongoDB
+                CUSTOMER / ADMIN
+                       |
+                       v
+              REACT + TYPESCRIPT
+                       |
+                       v
+                AXIOS SERVICES
+                       |
+                       v
+                 REST API
+                       |
+                       v
+              EXPRESS ROUTES
+                       |
+                       v
+            VALIDATION / AUTH
+                  MIDDLEWARE
+                       |
+                       v
+                 CONTROLLERS
+                       |
+                       v
+                  SERVICES
+                       |
+                       v
+                  MONGOOSE
+                       |
+                       v
+                   MONGODB
 ```
 
-The backend—not the browser—is authoritative for food availability, unit prices, restaurant consistency, voucher eligibility, taxes, delivery charges, totals, and the two-minute modification deadline. Order items snapshot names and prices so order history remains meaningful after catalogue changes.
+The backend is responsible for business rules, authorization, validation, and persistent data operations.
 
-## Folder structure
+---
+
+## 📂 Project Structure
 
 ```text
-frontend/src/
-  api/ components/ context/ pages/ services/ styles/ types/ utils/
-backend/src/
-  config/ controllers/ middleware/ models/ routes/ seed/ services/ types/ utils/ validators/
-backend/requests.http
+foodie/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── styles/
+│   │   ├── types/
+│   │   └── utils/
+│   │
+│   ├── .env.example
+│   └── package.json
+│
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── seed/
+│   │   ├── services/
+│   │   ├── types/
+│   │   ├── utils/
+│   │   └── validators/
+│   │
+│   ├── requests.http
+│   ├── .env.example
+│   └── package.json
+│
+├── package.json
+├── package-lock.json
+├── .gitignore
+├── .prettierignore
+├── .prettierrc.json
+└── README.md
 ```
 
-## Prerequisites
+---
 
-- Node.js 20+
-- npm 10+
-- MongoDB 7+ running locally, or a MongoDB Atlas connection string
+## ⚙️ Getting Started
 
-## Environment configuration
+Follow these instructions to run Foodie locally.
 
-Copy the examples and keep the real files uncommitted:
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js 20 or later
+- npm 10 or later
+- MongoDB 7 or later, or a MongoDB Atlas account
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Niranjan-KS/foodie.git
+
+cd foodie
+```
+
+### 2. Install Dependencies
+
+Install the dependencies for both frontend and backend:
+
+```bash
+npm run install:all
+```
+
+### 3. Configure Environment Variables
+
+Create environment files from the provided examples.
+
+**Windows PowerShell:**
 
 ```powershell
 Copy-Item backend/.env.example backend/.env
+
 Copy-Item frontend/.env.example frontend/.env
 ```
 
-Backend defaults:
+**Backend configuration — `backend/.env`**
 
 ```env
 PORT=5000
@@ -51,90 +264,186 @@ JWT_SECRET=replace_with_secure_secret
 CLIENT_URL=http://localhost:5173
 ```
 
-Frontend:
+**Frontend configuration — `frontend/.env`**
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-Use a long, random `JWT_SECRET` outside development. Never commit a real Atlas URI or secret.
+Replace the development values with appropriate local configuration. Never commit real credentials or secrets.
 
-## Install, seed, and run
+### 4. Start MongoDB
 
-```powershell
-npm run install:all
+Ensure MongoDB is running locally or configure your MongoDB Atlas connection string.
+
+### 5. Seed the Database
+
+Populate the database with sample restaurants, food items, vouchers, and demo accounts:
+
+```bash
 npm run seed
+```
+
+The seed script creates:
+
+- 8 restaurants
+- 32 food items
+- 4 discount vouchers
+- 2 development demo accounts
+
+### 6. Start the Application
+
+Run both frontend and backend development servers:
+
+```bash
 npm run dev
 ```
 
-Then open [http://localhost:5173](http://localhost:5173). The API is at [http://localhost:5000/api](http://localhost:5000/api), with a health check at `/api/health`.
+The application will be available at:
 
-Separate commands are also available:
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend API | http://localhost:5000/api |
+| API Health Check | http://localhost:5000/api/health |
 
-```powershell
-npm run dev:backend
-npm run dev:frontend
-npm run build
+---
+
+## 🔐 Demo Credentials
+
+Use the following development accounts to explore the application.
+
+| Role | Email | Password |
+|---|---|---|
+| Customer | demo@foodie.test | Foodie@123 |
+| Administrator | admin@foodie.test | Foodie@123 |
+
+**Note:** These are development-only demo credentials, not production accounts.
+
+---
+
+## 🎟️ Voucher System
+
+Foodie includes a voucher validation system with different discount mechanisms.
+
+| Voucher | Discount | Minimum Order |
+|---|---|---|
+| WELCOME50 | 50% off (max ₹150) | ₹299 |
+| FOODIE100 | Flat ₹100 off | ₹499 |
+| SAVE20 | 20% off (max ₹200) | ₹599 |
+| FREEDEL | Free delivery | ₹399 |
+
+All voucher eligibility and discount calculations are validated by the backend.
+
+---
+
+## 🔌 REST API Overview
+
+The backend exposes RESTful endpoints for the main application modules.
+
+| Module | Supported Operations |
+|---|---|
+| Authentication | Register, Login, Get Current User |
+| Restaurants | List, Get Details, Create, Update, Delete |
+| Food Items | List, Get Details, Create, Update, Delete |
+| Cart | View, Add, Update, Remove, Clear |
+| Vouchers | List, Validate, Create, Update, Delete |
+| Orders | Create, List, Get Details, Modify Items, Update Status, Delete |
+
+### Example API Endpoints
+
+```http
+POST   /api/auth/register
+POST   /api/auth/login
+GET    /api/auth/me
+
+GET    /api/restaurants
+GET    /api/restaurants/:id
+
+GET    /api/foods
+GET    /api/foods/:id
+
+GET    /api/cart
+POST   /api/cart/items
+PUT    /api/cart/items/:itemId
+DELETE /api/cart/items/:itemId
+
+GET    /api/vouchers
+POST   /api/vouchers/validate
+
+POST   /api/orders
+GET    /api/orders
+GET    /api/orders/:id
+PUT    /api/orders/:id/items
+PATCH  /api/orders/:id/status
 ```
 
-Or run inside each package with `npm install` and `npm run dev`. The seed is repeatable and replaces Foodie collections with 8 restaurants, 32 menu items, 4 vouchers, and the two demo users.
+For complete API demonstrations and request examples, refer to:
 
-## Demo credentials
+`backend/requests.http`
 
-- Customer: `demo@foodie.test` / `Foodie@123`
-- Administrator: `admin@foodie.test` / `Foodie@123`
+---
 
-These credentials are intentionally fake and development-only.
+## 🧪 Available Development Commands
 
-## REST API
+Run these commands from the project root.
 
-| Area        | Endpoints                                                                                                                   |
-| ----------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Auth        | `POST /auth/register`, `POST /auth/login`, `GET /auth/me`                                                                   |
-| Restaurants | `GET /restaurants`, `GET /restaurants/:id`, `POST`, `PUT`, `DELETE`                                                         |
-| Foods       | `GET /foods`, `GET /foods/:id`, `GET /restaurants/:id/foods`, `POST`, `PUT`, `DELETE`                                       |
-| Cart        | `GET /cart`, `POST /cart/items`, `PUT /cart/items/:itemId`, `DELETE /cart/items/:itemId`, `DELETE /cart`                    |
-| Vouchers    | `GET /vouchers`, `POST /vouchers/validate`, `POST`, `PUT`, `DELETE`                                                         |
-| Orders      | `POST /orders`, `GET /orders`, `GET /orders/:id`, `PUT /orders/:id/items`, `PATCH /orders/:id/status`, `DELETE /orders/:id` |
+| Command | Description |
+|---|---|
+| `npm run install:all` | Install frontend and backend dependencies |
+| `npm run dev` | Start frontend and backend together |
+| `npm run dev:frontend` | Start frontend only |
+| `npm run dev:backend` | Start backend only |
+| `npm run seed` | Populate the database with demo data |
+| `npm run build` | Build frontend and backend |
+| `npm run format` | Format project files |
+| `npm run format:check` | Check code formatting |
 
-Search examples: `/restaurants?search=pizza&rating=4`, `/foods?isVeg=true`, `/foods?category=Biryani&maxPrice=300`.
+---
 
-Every mutation returns a consistent `{ success, message, data }` shape. See [backend/requests.http](backend/requests.http) for runnable CRUD demonstrations covering registration, login, catalogue management, cart, vouchers, checkout, order editing, and status updates.
+## 🔒 Security & Validation
 
-## Authentication and admin access
+The application incorporates several backend security and validation practices:
 
-Passwords are hashed with bcrypt and never returned. Login issues a seven-day JWT. The Axios client adds it as a bearer token. Checkout, cart, orders, profile, and admin operations are protected. Restaurant, food, and voucher mutations plus order status updates require the seeded `ADMIN` role.
+- Password hashing with bcryptjs.
+- JWT authentication and protected endpoints.
+- Role-based authorization for administrative operations.
+- Request validation using express-validator.
+- Security headers using Helmet.
+- Configured CORS policies.
+- ObjectId validation.
+- Centralized error handling.
+- Environment-based configuration.
 
-## Voucher and order calculations
+**Payment Disclaimer:** Foodie uses a simulated payment flow for demonstration purposes. It is not connected to a real payment gateway and should not be used to process actual payments.
 
-- `WELCOME50`: 50% off, maximum ₹150, minimum ₹299
-- `FOODIE100`: flat ₹100 off, minimum ₹499
-- `SAVE20`: 20% off, maximum ₹200, minimum ₹599
-- `FREEDEL`: free delivery, minimum ₹399
+---
 
-The API fetches current food records, rejects unavailable food or mixed restaurants, validates the voucher, and calculates subtotal, discount, 5% tax, delivery, and grand total. It never accepts a browser-calculated final price.
+## 🔮 Future Enhancements
 
-## Two-minute update logic
+Potential areas for further development include:
 
-At creation, the server stores `placedAt` and `editableUntil = placedAt + 2 minutes`. `PUT /api/orders/:id/items` checks the server clock before any update. Valid edits may add/remove items or change quantities only within the same restaurant. Pricing and voucher eligibility are then recalculated. Expired requests return HTTP 403 with: `The 2-minute order modification window has expired.` The visible countdown is UX only.
+- Integration with a real payment gateway.
+- Live delivery location tracking.
+- Enhanced restaurant discovery and filtering.
+- Real-time notifications.
+- Improved analytics and reporting.
+- Automated testing and deployment pipelines.
 
-## Demo payment flow
+---
 
-The card form is explicitly marked TEST MODE. It performs browser formatting/validation, then sends only `paymentMethod: "CARD"` and `paymentToken: "demo-payment-token"`. Card number and CVV are never logged, persisted, or sent to MongoDB. The backend stores only method, status, and a fake `TXN-FD-...` transaction ID. Cash on delivery remains `PENDING` until fulfilment.
+## 👨‍💻 Developer
 
-## Screenshots
+**Niranjan K S**
 
-Add final demonstration screenshots here after running the seeded application locally.
+Software Engineer | Backend Development | Full-Stack Engineering
 
-## Troubleshooting
+- 🌐 Portfolio: https://d19e0ufjru491f.cloudfront.net/
+- 💻 GitHub: https://github.com/Niranjan-KS
+- 📂 Project Repository: https://github.com/Niranjan-KS/foodie
 
-- `Database connection failed`: start MongoDB, or put a valid Atlas URI in `backend/.env`.
-- Empty restaurant list: run `npm run seed` and confirm the API health endpoint responds.
-- 401 responses: sign in again and ensure the browser has `foodie_token` in local storage.
-- CORS errors: make `CLIENT_URL` match the exact Vite origin.
-- Port conflict: change `PORT` or Vite's port and update `VITE_API_URL` / `CLIENT_URL` together.
-- Build verification: run `npm run build`; both TypeScript packages must compile before presenting.
+---
 
-## Security notes
+### 🍔 Foodie — From discovering your favourite food to tracking your order, all in one place.
 
-Helmet headers, explicit CORS, body-size limits, validation, ObjectId checks, password hashing, role checks, centralized errors, and environment variables are included. This is a teaching application: replace the demo token flow with a PCI-compliant payment provider before any real-world use.
+*Designed and developed to explore real-world full-stack engineering concepts.*
