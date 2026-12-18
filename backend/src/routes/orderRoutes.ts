@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import * as c from '../controllers/orderController.js';
+import { authenticateUser, requireAdmin } from '../middleware/auth.js';
+import { validate } from '../middleware/validate.js';
+import { objectId, orderRules } from '../validators/index.js';
+export const orderRouter = Router();
+orderRouter.use(authenticateUser);
+orderRouter.post('/', orderRules, validate, c.createOrder);
+orderRouter.get('/', c.listOrders);
+orderRouter.get('/:id', objectId(), validate, c.getOrder);
+orderRouter.put('/:id/items', objectId(), validate, c.editOrderItems);
+orderRouter.patch('/:id/status', requireAdmin, objectId(), validate, c.updateOrderStatus);
+orderRouter.delete('/:id', objectId(), validate, c.deleteOrder);

@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import * as c from '../controllers/foodController.js';
+import { authenticateUser, requireAdmin } from '../middleware/auth.js';
+import { validate } from '../middleware/validate.js';
+import { objectId } from '../validators/index.js';
+export const foodRouter = Router();
+foodRouter.get('/', c.listFoods);
+foodRouter.get('/:id', objectId(), validate, c.getFood);
+foodRouter.post('/', authenticateUser, requireAdmin, c.createFood);
+foodRouter.put('/:id', authenticateUser, requireAdmin, objectId(), validate, c.updateFood);
+foodRouter.delete('/:id', authenticateUser, requireAdmin, objectId(), validate, c.deleteFood);

@@ -1,0 +1,8 @@
+.inline-error {
+  padding: 28px;
+  border: 1px solid #efc7c9;
+  background: #fff5f5;
+  color: #9c2830;
+  border-radius: 12px;
+  text-align: center;
+}

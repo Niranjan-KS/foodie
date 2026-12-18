@@ -1,0 +1,129 @@
+@api = http://localhost:5000/api
+@token = paste_user_token_here
+@adminToken = paste_admin_token_here
+@restaurantId = paste_restaurant_id_here
+@foodId = paste_food_id_here
+@voucherId = paste_voucher_id_here
+@orderId = paste_order_id_here
+
+### Register
+POST {{api}}/auth/register
+Content-Type: application/json
+
+{"name":"Aarav Sharma","email":"aarav@example.com","phone":"9876543211","password":"Foodie@123"}
+
+### Login (repeat with admin@foodie.test for admin token)
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{"email":"demo@foodie.test","password":"Foodie@123"}
+
+### Current user
+GET {{api}}/auth/me
+Authorization: Bearer {{token}}
+
+### Search restaurants
+GET {{api}}/restaurants?search=pizza&rating=4
+
+### Create restaurant (admin)
+POST {{api}}/restaurants
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"name":"Coastal Table","description":"Fresh coastal favourites.","cuisine":["Indian"],"rating":4.5,"deliveryTime":30,"deliveryFee":39,"minimumOrder":199,"image":"https://images.pexels.com/photos/28674690/pexels-photo-28674690.jpeg","address":"Bengaluru","isOpen":true,"featured":false}
+
+### Update restaurant (admin)
+PUT {{api}}/restaurants/{{restaurantId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"deliveryTime":25,"offer":"15% OFF"}
+
+### Delete restaurant (admin)
+DELETE {{api}}/restaurants/{{restaurantId}}
+Authorization: Bearer {{adminToken}}
+
+### Get foods / filter vegetarian
+GET {{api}}/foods?isVeg=true&category=Biryani
+
+### Add food (admin)
+POST {{api}}/foods
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"restaurantId":"{{restaurantId}}","name":"Veg Pulao","description":"Fragrant rice and vegetables.","category":"Indian","price":179,"image":"https://images.pexels.com/photos/28674690/pexels-photo-28674690.jpeg","isVeg":true,"isAvailable":true,"rating":4.4,"preparationTime":20}
+
+### Update food (admin)
+PUT {{api}}/foods/{{foodId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"price":189}
+
+### Delete food (admin)
+DELETE {{api}}/foods/{{foodId}}
+Authorization: Bearer {{adminToken}}
+
+### Add cart item
+POST {{api}}/cart/items
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"foodItemId":"{{foodId}}","quantity":2}
+
+### Update cart item
+PUT {{api}}/cart/items/{{foodId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"quantity":3}
+
+### Validate voucher
+POST {{api}}/vouchers/validate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"code":"WELCOME50","cartAmount":450}
+
+### Create voucher (admin)
+POST {{api}}/vouchers
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"code":"DEMO25","description":"25% off","discountType":"PERCENT","discountValue":25,"maxDiscount":100,"minimumOrder":299,"isActive":true,"expiryDate":"2030-12-31"}
+
+### Update voucher (admin)
+PUT {{api}}/vouchers/{{voucherId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"minimumOrder":349}
+
+### Delete voucher (admin)
+DELETE {{api}}/vouchers/{{voucherId}}
+Authorization: Bearer {{adminToken}}
+
+### Place demo-card order
+POST {{api}}/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"items":[{"foodItemId":"{{foodId}}","quantity":2}],"voucherCode":"WELCOME50","paymentMethod":"CARD","paymentToken":"demo-payment-token","deliveryAddress":{"fullName":"Demo User","phone":"9876543210","house":"12A","street":"Lake Road","area":"Indiranagar","city":"Bengaluru","state":"Karnataka","pinCode":"560038"}}
+
+### Update order items within two minutes
+PUT {{api}}/orders/{{orderId}}/items
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"items":[{"foodItemId":"{{foodId}}","quantity":3}]}
+
+### Get order
+GET {{api}}/orders/{{orderId}}
+Authorization: Bearer {{token}}
+
+### Update order status (admin / development demonstration)
+PATCH {{api}}/orders/{{orderId}}/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{"status":"PREPARING"}

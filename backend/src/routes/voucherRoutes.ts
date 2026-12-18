@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import * as c from '../controllers/voucherController.js';
+import { authenticateUser, requireAdmin } from '../middleware/auth.js';
+import { validate } from '../middleware/validate.js';
+import { objectId } from '../validators/index.js';
+export const voucherRouter = Router();
+voucherRouter.get('/', c.listVouchers);
+voucherRouter.post('/validate', authenticateUser, c.validateVoucher);
+voucherRouter.post('/', authenticateUser, requireAdmin, c.createVoucher);
+voucherRouter.put('/:id', authenticateUser, requireAdmin, objectId(), validate, c.updateVoucher);
+voucherRouter.delete('/:id', authenticateUser, requireAdmin, objectId(), validate, c.deleteVoucher);

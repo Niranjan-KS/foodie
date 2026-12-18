@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import * as c from '../controllers/cartController.js';
+import { authenticateUser } from '../middleware/auth.js';
+import { validate } from '../middleware/validate.js';
+import { cartRules, objectId } from '../validators/index.js';
+export const cartRouter = Router();
+cartRouter.use(authenticateUser);
+cartRouter.get('/', c.readCart);
+cartRouter.post('/items', cartRules, validate, c.addItem);
+cartRouter.put('/items/:itemId', objectId('itemId'), validate, c.updateItem);
+cartRouter.delete('/items/:itemId', objectId('itemId'), validate, c.removeItem);
+cartRouter.delete('/', c.clearCart);

@@ -1,0 +1,83 @@
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  role: 'USER' | 'ADMIN';
+};
+export type Restaurant = {
+  _id: string;
+  name: string;
+  description: string;
+  cuisine: string[];
+  rating: number;
+  deliveryTime: number;
+  deliveryFee: number;
+  minimumOrder: number;
+  image: string;
+  address: string;
+  isOpen: boolean;
+  featured: boolean;
+  offer?: string;
+};
+export type Food = {
+  _id: string;
+  restaurantId: string;
+  name: string;
+  description: string;
+  category: string;
+  price: number;
+  image: string;
+  isVeg: boolean;
+  isAvailable: boolean;
+  rating: number;
+  preparationTime: number;
+};
+export type CartItem = { foodItemId: Food; quantity: number };
+export type Cart = { _id: string; restaurantId: Restaurant; items: CartItem[] } | null;
+export type Address = {
+  fullName: string;
+  phone: string;
+  house: string;
+  street: string;
+  area: string;
+  city: string;
+  state: string;
+  pinCode: string;
+};
+export type OrderItem = {
+  foodItemId: string;
+  name: string;
+  unitPrice: number;
+  quantity: number;
+  lineTotal: number;
+  isVeg: boolean;
+};
+export type Order = {
+  _id: string;
+  restaurantId: Restaurant;
+  items: OrderItem[];
+  subtotal: number;
+  deliveryFee: number;
+  taxes: number;
+  discount: number;
+  grandTotal: number;
+  paymentMethod: 'CARD' | 'COD';
+  paymentStatus: string;
+  transactionId?: string;
+  status: string;
+  placedAt: string;
+  editableUntil: string;
+  deliveryAddress: Address;
+};
+export type Voucher = {
+  _id: string;
+  code: string;
+  description: string;
+  discountType: string;
+  discountValue: number;
+  maxDiscount?: number;
+  minimumOrder: number;
+  isActive: boolean;
+  expiryDate: string;
+};
