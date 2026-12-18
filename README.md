@@ -22,23 +22,13 @@ Explore the Foodie application through its interface and key workflows.
 
 ![Restaurant Listing](screenshots/restaurant-listing.png)
 
-### 03. Restaurant Menu & Food Details
-
-![Restaurant Menu](screenshots/restaurant-menu.png)
-
-### 04. Shopping Cart & Checkout
+### 03. Shopping Cart & Checkout
 
 ![Shopping Cart](screenshots/cart-checkout.png)
 
-### 05. Order Tracking
+### 04. Login Page
 
-![Order Tracking](screenshots/order-tracking.png)
-
-### 06. Admin Dashboard
-
-![Admin Dashboard](screenshots/admin-dashboard.png)
-
-> Screenshots will be added as the application interface is documented.
+![Admin Dashboard](screenshots/loginpage.png)
 
 ---
 
